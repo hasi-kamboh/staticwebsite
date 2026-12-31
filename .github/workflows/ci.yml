@@ -1,7 +1,7 @@
 
 name: Static Website CI
 
-on:
+"on":
   push:
     branches:
       - main
@@ -25,53 +25,24 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Display Repository Files
-        run: |
-          echo "Repository root:"
-          pwd
-          echo "Available files:"
-          ls -la
+        run: ls -la
 
       - name: Check HTML File
-        run: |
-          if [ -f "./index.html" ]; then
-            echo "HTML file exists"
-          else
-            echo "ERROR: index.html not found"
-            exit 1
-          fi
+        run: test -f index.html
 
       - name: Check CSS File
-        run: |
-          if [ -f "./style.css" ]; then
-            echo "CSS file exists"
-          else
-            echo "ERROR: style.css not found"
-            exit 1
-          fi
+        run: test -f style.css
 
       - name: Check JavaScript File
-        run: |
-          if [ -f "./script.js" ]; then
-            echo "JavaScript file exists"
-          else
-            echo "ERROR: script.js not found"
-            exit 1
-          fi
+        run: test -f script.js
 
       - name: Validate JavaScript Syntax
-        run: |
-          node --check ./script.js
-          echo "JavaScript syntax is valid"
+        run: node --check script.js
 
       - name: Validate HTML References
         run: |
           grep -q 'href="style.css"' index.html
           grep -q 'src="script.js"' index.html
-          echo "HTML references CSS and JavaScript correctly"
 
       - name: CI Success
-        run: |
-          echo "================================"
-          echo "Static Website CI Passed!"
-          echo "All checks completed successfully."
-          echo "================================"
+        run: echo "Static Website CI Passed Successfully!"

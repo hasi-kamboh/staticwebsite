@@ -1,5 +1,4 @@
 
-
 name: Static Website CI
 
 on:
@@ -11,33 +10,68 @@ on:
     branches:
       - main
 
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   validate:
-    name: Validate Website
+    name: Validate Static Website
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Display Repository Files
+        run: |
+          echo "Repository root:"
+          pwd
+          echo "Available files:"
+          ls -la
+
       - name: Check HTML File
         run: |
-          test -f index.html
-          echo "HTML file exists"
+          if [ -f "./index.html" ]; then
+            echo "HTML file exists"
+          else
+            echo "ERROR: index.html not found"
+            exit 1
+          fi
 
       - name: Check CSS File
         run: |
-          test -f style.css
-          echo "CSS file exists"
+          if [ -f "./style.css" ]; then
+            echo "CSS file exists"
+          else
+            echo "ERROR: style.css not found"
+            exit 1
+          fi
 
       - name: Check JavaScript File
         run: |
-          test -f script.js
-          echo "JavaScript file exists"
+          if [ -f "./script.js" ]; then
+            echo "JavaScript file exists"
+          else
+            echo "ERROR: script.js not found"
+            exit 1
+          fi
 
       - name: Validate JavaScript Syntax
         run: |
-          node --check script.js
+          node --check ./script.js
+          echo "JavaScript syntax is valid"
 
-      - name: CI Completed
-        run: echo "Static Website CI completed successfully!"
+      - name: Validate HTML References
+        run: |
+          grep -q 'href="style.css"' index.html
+          grep -q 'src="script.js"' index.html
+          echo "HTML references CSS and JavaScript correctly"
+
+      - name: CI Success
+        run: |
+          echo "================================"
+          echo "Static Website CI Passed!"
+          echo "All checks completed successfully."
+          echo "================================"

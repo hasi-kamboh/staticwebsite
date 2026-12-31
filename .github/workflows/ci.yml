@@ -1,1 +1,43 @@
 
+
+name: Static Website CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate Website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML File
+        run: |
+          test -f index.html
+          echo "HTML file exists"
+
+      - name: Check CSS File
+        run: |
+          test -f style.css
+          echo "CSS file exists"
+
+      - name: Check JavaScript File
+        run: |
+          test -f script.js
+          echo "JavaScript file exists"
+
+      - name: Validate JavaScript Syntax
+        run: |
+          node --check script.js
+
+      - name: CI Completed
+        run: echo "Static Website CI completed successfully!"

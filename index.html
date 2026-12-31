@@ -4,73 +4,269 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova - Modern Website</title>
+    <meta name="description" content="Shop premium electronics, fashion, and accessories at Nova Store.">
+    <title>Nova Store | Premium Online Shopping</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header>
-        <nav class="navbar">
-            <h2 class="logo">Nova<span>.</span></h2>
+    <!-- Announcement -->
+    <div class="announcement">
+        Free shipping on orders over Rs. 5,000
+    </div>
 
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="#" class="logo">nova<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#products">Shop</a>
+                <a href="#categories">Categories</a>
+                <a href="#about">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="searchToggle" aria-label="Search">
+                    🔍
+                </button>
+
+                <button class="icon-btn cart-btn" id="cartToggle" aria-label="Shopping cart">
+                    🛒 <span id="cartCount">0</span>
+                </button>
+
+                <button class="menu-btn" id="menuToggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+            </div>
         </nav>
+
+        <div class="search-box" id="searchBox">
+            <input type="text" id="searchInput" placeholder="Search products...">
+        </div>
     </header>
 
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <h1>Build Your <span>Digital Future</span></h1>
-            <p>
-                We create modern, beautiful and responsive websites
-                to help your business grow online.
-            </p>
+    <!-- Hero -->
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="hero-tag">THE NOVA COLLECTION</span>
+                <h1>Discover Your<br><span>Everyday Essentials.</span></h1>
+                <p>
+                    Explore premium products designed for your lifestyle.
+                    Quality, style, and convenience — all in one place.
+                </p>
 
-            <button onclick="showMessage()">Get Started</button>
+                <a href="#products" class="primary-btn">
+                    Shop Now <span>→</span>
+                </a>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>500+</strong>
+                        <small>Products</small>
+                    </div>
+                    <div>
+                        <strong>10k+</strong>
+                        <small>Happy Customers</small>
+                    </div>
+                    <div>
+                        <strong>4.9/5</strong>
+                        <small>Customer Rating</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+                    alt="Premium red sneaker"
+                >
+                <div class="floating-card">
+                    <span>🔥 Trending</span>
+                    <strong>New Collection</strong>
+                    <small>Explore premium styles</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories section" id="categories">
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">EXPLORE</span>
+                    <h2>Shop by Category</h2>
+                </div>
+                <p>Find exactly what you're looking for.</p>
+            </div>
+
+            <div class="category-grid">
+                <button class="category-card" data-category="Electronics">
+                    <div class="category-icon">🎧</div>
+                    <h3>Electronics</h3>
+                    <span>Explore products →</span>
+                </button>
+
+                <button class="category-card" data-category="Fashion">
+                    <div class="category-icon">👕</div>
+                    <h3>Fashion</h3>
+                    <span>Explore products →</span>
+                </button>
+
+                <button class="category-card" data-category="Accessories">
+                    <div class="category-icon">⌚</div>
+                    <h3>Accessories</h3>
+                    <span>Explore products →</span>
+                </button>
+
+                <button class="category-card" data-category="All">
+                    <div class="category-icon">🛍️</div>
+                    <h3>All Products</h3>
+                    <span>Explore products →</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section class="products section" id="products">
+            <div class="section-heading">
+                <div>
+                    <span class="section-tag">OUR COLLECTION</span>
+                    <h2>Featured Products</h2>
+                </div>
+                <p>Handpicked favorites just for you.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="All">All</button>
+                    <button class="filter-btn" data-filter="Electronics">Electronics</button>
+                    <button class="filter-btn" data-filter="Fashion">Fashion</button>
+                    <button class="filter-btn" data-filter="Accessories">Accessories</button>
+                </div>
+
+                <select id="sortSelect" aria-label="Sort products">
+                    <option value="default">Sort by: Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <!-- Promo Banner -->
+        <section class="promo section">
+            <div class="promo-content">
+                <span>LIMITED TIME OFFER</span>
+                <h2>Upgrade Your<br>Everyday Lifestyle.</h2>
+                <p>Discover exclusive deals on selected products.</p>
+                <a href="#products" class="primary-btn light-btn">Explore Deals →</a>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about section" id="about">
+            <div class="about-content">
+                <span class="section-tag">WHY NOVA?</span>
+                <h2>Shopping made<br><span>simple & stylish.</span></h2>
+                <p>
+                    At Nova Store, we believe shopping should be effortless.
+                    We bring together quality products, modern design, and
+                    a seamless experience to make every purchase special.
+                </p>
+            </div>
+
+            <div class="benefits">
+                <div class="benefit">
+                    <span>🚚</span>
+                    <div>
+                        <h3>Fast Delivery</h3>
+                        <p>Quick and reliable delivery across Pakistan.</p>
+                    </div>
+                </div>
+
+                <div class="benefit">
+                    <span>🔒</span>
+                    <div>
+                        <h3>Secure Shopping</h3>
+                        <p>Your shopping experience matters to us.</p>
+                    </div>
+                </div>
+
+                <div class="benefit">
+                    <span>💎</span>
+                    <div>
+                        <h3>Premium Quality</h3>
+                        <p>Carefully selected products for your lifestyle.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter section">
+            <h2>Stay in the loop.</h2>
+            <p>Subscribe to receive updates about new arrivals and special offers.</p>
+
+            <form id="newsletterForm">
+                <input type="email" id="emailInput" placeholder="Enter your email address" required>
+                <button type="submit" class="primary-btn">Subscribe →</button>
+            </form>
+
+            <p class="newsletter-message" id="newsletterMessage"></p>
+        </section>
+    </main>
+
+    <!-- Cart Drawer -->
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="closeCart" class="close-btn" aria-label="Close cart">✕</button>
         </div>
-    </section>
 
-    <section class="about" id="about">
-        <h2>About Us</h2>
-        <p>
-            Nova is a creative digital platform focused on designing
-            amazing web experiences with modern technology.
-        </p>
-    </section>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty.</p>
+        </div>
 
-    <section class="services" id="services">
-        <h2>Our Services</h2>
-
-        <div class="cards">
-            <div class="card">
-                <h3>Web Design</h3>
-                <p>Beautiful and modern website designs.</p>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cartTotal">Rs. 0</strong>
             </div>
 
-            <div class="card">
-                <h3>Development</h3>
-                <p>Fast and responsive website development.</p>
+            <button id="checkoutBtn" class="primary-btn checkout-btn">
+                Proceed to Checkout →
+            </button>
+            <small class="checkout-note">Demo checkout — no payment processing.</small>
+        </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div>
+                <a href="#" class="logo footer-logo">nova<span>.</span></a>
+                <p>Your destination for premium everyday essentials.</p>
             </div>
 
-            <div class="card">
-                <h3>SEO</h3>
-                <p>Improve your online visibility.</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#products">Shop</a>
+                <a href="#about">About</a>
+                <a href="mailto:hello@nova.com">Contact</a>
             </div>
         </div>
-    </section>
 
-    <section class="contact" id="contact">
-        <h2>Contact Us</h2>
-        <p>Let's create something amazing together.</p>
-        <a href="mailto:hello@nova.com">hello@nova.com</a>
-    </section>
-
-    <footer>
-        <p>© 2026 Nova. All Rights Reserved.</p>
+        <div class="footer-bottom">
+            <p>© 2026 Nova Store. All Rights Reserved.</p>
+            <p>Designed with care.</p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
